@@ -1,0 +1,30 @@
+{
+  "name": "smart-calculator",
+  "version": "1.0.0",
+  "description": "Smart Calculator desktop application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.smartcalculator.app",
+    "productName": "Smart Calculator",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "files": [
+      "index.html",
+      "manifest.json",
+      "service-worker.js",
+      "main.js",
+      "package.json"
+    ]
+  }
+}
