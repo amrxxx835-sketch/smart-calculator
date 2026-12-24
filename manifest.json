@@ -1,9 +1,12 @@
 {
-  "name": "Smart Calculator",
+  "id": "./",
+  "name": "Smart Calculator - الآلة الحاسبة الذكية",
   "short_name": "Smart Calc",
+  "description": "حاسبة علمية ومحوّل وحدات وعملات وأدوات رياضية",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
+  "background_color": "#0a1220",
   "theme_color": "#101827",
-  "icons": []
+  "orientation": "any"
 }
