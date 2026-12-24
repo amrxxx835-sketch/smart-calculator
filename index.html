@@ -4,152 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Smart Calculator</title>
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="Smart Calculator — حاسبة علمية مع تحويل الوحدات والعملات والنسب وحل المعادلات.">
+<link rel="manifest" href="./manifest.json">
+<title>Smart Calculator | الآلة الحاسبة الذكية</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--text:#eef4ff;--muted:#9aabc3;--line:#263650;--accent:#55d6be;--accent2:#4da3ff;--danger:#ff7c8b;--shadow:0 12px 35px #0003}
-body.light{--bg:#f2f5fa;--panel:#fff;--panel2:#edf2f8;--text:#17243a;--muted:#66758c;--line:#dce4ef;--accent:#087f70;--accent2:#176bc0;--shadow:0 10px 28px #18345b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(18px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:var(--panel)}
-.brand{display:flex;align-items:center;gap:12px}.theme-choice{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071321;font-weight:900;font-size:21px}
-h1{font-size:19px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
-button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
-button:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#061a19;border:0;font-weight:700}
-main{max-width:1180px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:14px}.tab.active{background:var(--accent);color:#061a19;border-color:transparent;font-weight:700}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted);font-size:12px}
-.display{width:100%;cursor:default;caret-color:transparent;padding:17px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:27px;text-align:left;direction:ltr;margin-bottom:12px}
-.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.keys button{padding:14px 4px;font-size:16px}.keys .op{color:var(--accent)}.keys .equal{background:var(--accent);color:#061a19;font-weight:800}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:7px;flex:1;min-width:110px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--text);min-width:0}
-.result{font-size:25px;font-weight:800;color:var(--accent);margin:8px 0;overflow-wrap:anywhere}
-.statlist{display:grid;gap:9px}.stat{display:flex;justify-content:space-between;gap:10px;padding:13px;border-radius:12px;background:var(--panel2)}.price{font-weight:700;direction:ltr}.positive{color:#38c995}.negative{color:var(--danger)}
-
-.calc-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.calc-tools button{font-size:12px;padding:8px 12px}
-#angleBtn{background:var(--accent);color:#061a19;font-weight:800}
-.keys{grid-template-columns:repeat(5,minmax(0,1fr))}
-.keys button{min-height:47px;font-size:15px}
-@media(max-width:760px){.keys button{min-height:43px;font-size:13px}}
-.hidden{display:none!important}.notice{padding:11px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7;margin-top:12px}
+:root{--bg:#0a1220;--panel:#121e31;--panel2:#1b2b43;--panel3:#0e192b;--text:#eef4ff;--muted:#9aabc3;--line:#2a3a55;--accent:#55d6be;--accent2:#4da3ff;--danger:#ff7c8b;--gold:#ffd477;--shadow:0 12px 35px #0003;--btn-pad:13px}
+body.light{--bg:#f1f5fa;--panel:#fff;--panel2:#edf2f8;--panel3:#f7f9fc;--text:#17243a;--muted:#687991;--line:#dce4ef;--accent:#087f70;--accent2:#176bc0;--danger:#d94c63;--gold:#986400;--shadow:0 10px 28px #18345b12}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:background .2s,color .2s}
+*{box-sizing:border-box}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:var(--btn-pad) 13px}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--accent);color:#061a19;border:0;font-weight:800}.op{color:var(--accent)}.danger{color:var(--danger)}.hidden{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071321;font-weight:900;font-size:22px}h1{font-size:19px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.theme-choice{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:20px auto;padding:0 16px 35px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:14px}.tab{white-space:nowrap}.tab.active{background:var(--accent);color:#061a19;border-color:transparent;font-weight:800}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;margin:0 0 14px}
+.display{width:100%;cursor:default;caret-color:transparent;padding:16px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:27px;text-align:left;direction:ltr;margin-bottom:10px}
+.calc-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.calc-tools button{font-size:12px;padding:8px 11px}.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.keys button{padding:var(--btn-pad) 4px;min-height:46px;font-size:15px}.keys .equal{background:var(--accent);color:#061a19;font-weight:900}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:110px;margin-bottom:10px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:11px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--text);min-width:0}
+.result{font-size:24px;font-weight:800;color:var(--accent);margin:9px 0;overflow-wrap:anywhere;direction:ltr;text-align:left}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.statlist{display:grid;gap:8px}.stat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border-radius:12px;background:var(--panel2);min-width:0}.stat-main{min-width:0;overflow-wrap:anywhere}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.price{font-weight:700;direction:ltr}.positive{color:#38c995}.negative{color:var(--danger)}
+.calc-tools .memory-readout{font-size:11px;color:var(--muted);align-self:center;padding:0 5px}
+.notice{padding:11px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.8;margin-top:12px}
+.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.mini-card{background:var(--panel2);padding:14px;border-radius:14px;border:1px solid var(--line)}.mini-card h3{font-size:14px;margin:0 0 9px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.theme-swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid var(--line);padding:0}.swatch[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:14px}.keys button{padding:13px 2px}.card{padding:14px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:13px}.card{padding:14px}.keys{gap:5px}.keys button{min-height:43px;font-size:13px;padding:9px 2px}.display{font-size:22px}.subgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">A</div><div><h1>Smart Calculator</h1><div class="sub">آلة حاسبة علمية ومحّول أسعار عالمي</div></div></div><label class="theme-choice">المظهر
-<select id="themeSelect" aria-label="اختيار مظهر التطبيق" style="width:auto;min-width:125px;padding:9px 10px">
-<option value="dark">أسود / داكن</option><option value="light">أبيض / فاتح</option>
-</select></label></header>
+<header>
+ <div class="brand"><div class="logo">∑</div><div><h1>Smart Calculator</h1><div class="sub">الآلة الحاسبة الذكية — علمية وعملية</div></div></div>
+ <div class="head-actions">
+  <label class="theme-choice">المظهر <select id="themeSelect" style="width:auto;min-width:110px;padding:8px"><option value="dark">داكن</option><option value="light">فاتح</option></select></label>
+  <button id="installBtn" class="hidden">📲 تثبيت</button>
+ </div>
+</header>
 <main>
-<nav class="tabs">
-<button class="tab active" data-tab="calc">🧮 الحاسبة</button>
-<button class="tab" data-tab="currency">💱 العملات</button>
-<button class="tab" data-tab="markets">₿ الأسواق</button>
-<button class="tab" data-tab="units">📏 الوحدات</button>
+<nav class="tabs" aria-label="أقسام التطبيق">
+ <button class="tab active" data-tab="calc">🧮 الحاسبة</button>
+ <button class="tab" data-tab="percent">٪ النسب المئوية</button>
+ <button class="tab" data-tab="equations">📐 حل المعادلات</button>
+ <button class="tab" data-tab="units">📏 الوحدات</button>
+ <button class="tab" data-tab="currency">💱 العملات</button>
+ <button class="tab" data-tab="markets">₿ الأسواق</button>
+ <button class="tab" data-tab="settings">⚙️ التخصيص</button>
 </nav>
+
 <section id="calc" class="grid">
-<div class="card"><h2>الحاسبة العلمية المتقدمة</h2>
-<div class="calc-tools">
-  <button id="angleBtn" type="button">DEG</button>
-  <button id="memoryClear" type="button">MC</button><button id="memoryRecall" type="button">MR</button>
-  <button id="memoryAdd" type="button">M+</button><button id="memorySubtract" type="button">M−</button>
-</div>
-<input id="screen" class="display" value="0" aria-label="شاشة الحاسبة" autocomplete="off" readonly inputmode="none" placeholder="استخدم أزرار الحاسبة">
-<div class="keys" id="keys">
-<button data-v="(">(</button><button data-v=")">)</button><button data-v="pi">π</button><button data-v="e">e</button><button data-v="clear">AC</button>
-<button data-v="sin(">sin</button><button data-v="cos(">cos</button><button data-v="tan(">tan</button><button data-v="fact(">n!</button><button data-v="back">⌫</button>
-<button data-v="asin(">sin⁻¹</button><button data-v="acos(">cos⁻¹</button><button data-v="atan(">tan⁻¹</button><button data-v="sqrt(">√</button><button data-v="cbrt(">∛</button>
-<button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button class="op" data-v="/">÷</button><button data-v="^2">x²</button>
-<button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button class="op" data-v="*">×</button><button data-v="^3">x³</button>
-<button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button class="op" data-v="-">−</button><button data-v="^">xʸ</button>
-<button data-v="0">0</button><button data-v=".">.</button><button data-v="Ans">Ans</button><button class="op" data-v="+">+</button><button class="equal" data-v="=">=</button>
-<button data-v="log(">log</button><button data-v="ln(">ln</button><button data-v="abs(">|x|</button><button data-v="1/(">1/x</button><button data-v="%">%</button>
-</div>
-<div class="notice">يدعم الكسور باستخدام القسمة والأقواس، مثل (1+2)/3، والأسس والجذور واللوغاريتمات والفاكتوريال. اختر DEG للدرجات أو RAD للراديان. استخدم النقطة للفاصلة العشرية.</div>
-</div>
-<div class="card"><div class="row" style="justify-content:space-between"><h2>سجل العمليات</h2><button id="historyClear">مسح السجل</button></div><div id="history" class="statlist"><div class="muted">ستظهر العمليات السابقة هنا.</div></div></div>
-</section><section id="currency" class="grid hidden">
-<div class="card"><h2>محوّل العملات</h2><div class="field"><label>المبلغ</label><input id="amount" type="number" value="200" min="0"></div>
-<div class="row"><div class="field"><label>من</label><select id="from"></select></div><div class="field"><label>إلى</label><select id="to"></select></div></div>
-<div class="result" id="converted">جارٍ تحميل الأسعار...</div><div class="muted" id="fxTime">—</div><div class="row" style="margin-top:12px"><button class="primary" id="convertBtn">تحويل</button><button id="swapBtn">⇄ تبديل العملات</button><button id="fxRefresh">تحديث الأسعار</button></div>
-<div class="notice">أسعار العملات الورقية تقريبية ومن مزود بيانات عام، وقد تختلف عن أسعار البنوك والصرافة والرسوم الفعلية.</div></div>
-<div class="card"><h2>عملات سريعة</h2><div id="quickRates" class="statlist"><div class="muted">تحميل...</div></div></div>
+ <div class="card">
+  <h2>الحاسبة العلمية المتقدمة</h2>
+  <div class="calc-tools">
+   <button id="angleBtn" class="primary">DEG</button>
+   <button id="memoryClear">MC</button><button id="memoryRecall">MR</button><button id="memoryAdd">M+</button><button id="memorySubtract">M−</button>
+   <span class="memory-readout" id="memoryLabel">الذاكرة: 0</span>
+  </div>
+  <input id="screen" class="display" value="0" readonly aria-label="شاشة الحاسبة" inputmode="none">
+  <div class="row" style="margin-bottom:9px"><button id="copyResult">📋 نسخ النتيجة</button><button id="fractionBtn">½ تحويل الناتج إلى كسر</button><span id="fractionView" class="muted"></span></div>
+  <div class="keys" id="keys">
+   <button data-v="(">(</button><button data-v=")">)</button><button data-v="pi">π</button><button data-v="e">e</button><button data-v="clear" class="danger">AC</button>
+   <button data-v="sin(">sin</button><button data-v="cos(">cos</button><button data-v="tan(">tan</button><button data-v="fact(">n!</button><button data-v="back">⌫</button>
+   <button data-v="asin(">sin⁻¹</button><button data-v="acos(">cos⁻¹</button><button data-v="atan(">tan⁻¹</button><button data-v="sqrt(">√</button><button data-v="cbrt(">∛</button>
+   <button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button class="op" data-v="/">÷</button><button data-v="^2">x²</button>
+   <button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button class="op" data-v="*">×</button><button data-v="^3">x³</button>
+   <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button class="op" data-v="-">−</button><button data-v="^">xʸ</button>
+   <button data-v="0">0</button><button data-v=".">.</button><button data-v="Ans">Ans</button><button class="op" data-v="+">+</button><button class="equal" data-v="=">=</button>
+   <button data-v="log(">log</button><button data-v="ln(">ln</button><button data-v="abs(">|x|</button><button data-v="1/(">1/x</button><button data-v="%">%</button>
+  </div>
+  <div class="notice">استخدم الأزرار أو لوحة مفاتيح الكمبيوتر. يدعم الأقواس والكسور والأسس والجذور والدوال المثلثية واللوغاريتمات والفاكتوريال. زر DEG/RAD يبدّل وحدة الزوايا.</div>
+ </div>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h2>سجل العمليات</h2><button id="historyClear" class="danger">مسح السجل</button></div>
+  <p class="muted">يُحفظ السجل تلقائيًا على جهازك. اضغط على عملية لاستعادتها إلى الشاشة.</p>
+  <div id="history" class="statlist"><div class="muted">لا توجد عمليات محفوظة حتى الآن.</div></div>
+ </div>
 </section>
-<section id="markets" class="grid hidden">
-<div class="card"><h2>العملات الرقمية</h2><div id="cryptoList" class="statlist"><div class="muted">جارٍ تحميل الأسعار...</div></div><div class="row" style="margin-top:12px"><button class="primary" id="cryptoRefresh">تحديث الآن</button><span class="muted" id="cryptoTime"></span></div><div class="notice">الأسعار تتغير باستمرار. هذه بيانات متابعة ومعلومات فقط وليست توصية بالشراء أو البيع.</div></div>
-<div class="card"><h2>الذهب والفضة</h2><div class="muted">ميزة أسعار المعادن تحتاج مزود بيانات متخصصًا ومفتاح API. سنضيفها في إصدار لاحق حتى لا نعرض أسعارًا غير موثوقة.</div><div class="notice">يمكن إضافة الذهب والفضة بالدولار أو بالجنيه المصري عند ربط مصدر أسعار موثوق.</div></div>
+
+<section id="percent" class="grid hidden">
+ <div class="card"><h2>حاسبة النسب المئوية</h2>
+  <div class="mini-card"><h3>كم يساوي X٪ من Y؟</h3><div class="row"><div class="field"><label>النسبة المئوية X</label><input id="pctX" type="number" value="15"></div><div class="field"><label>العدد Y</label><input id="pctY" type="number" value="200"></div></div><div class="result" id="pctOf">30</div></div>
+  <div class="mini-card" style="margin-top:12px"><h3>X يساوي كام بالمئة من Y؟</h3><div class="row"><div class="field"><label>العدد X</label><input id="partX" type="number" value="30"></div><div class="field"><label>العدد Y</label><input id="partY" type="number" value="200"></div></div><div class="result" id="pctPart">15%</div></div>
+  <div class="mini-card" style="margin-top:12px"><h3>نسبة الزيادة أو النقصان</h3><div class="row"><div class="field"><label>القيمة الأصلية</label><input id="changeOld" type="number" value="100"></div><div class="field"><label>القيمة الجديدة</label><input id="changeNew" type="number" value="125"></div></div><div class="result" id="pctChange">زيادة 25%</div></div>
+ </div>
+ <div class="card"><h2>أمثلة سريعة</h2><div class="statlist"><div class="stat"><span>خصم 20٪ من 500</span><b>400</b></div><div class="stat"><span>15٪ من 200</span><b>30</b></div><div class="stat"><span>50 من 200</span><b>25٪</b></div></div><div class="notice">العمليات تُحسب محليًا دون الحاجة إلى الإنترنت.</div></div>
 </section>
+
+<section id="equations" class="grid hidden">
+ <div class="card"><h2>حل المعادلات البسيطة</h2><p class="muted">اكتب معادلة تحتوي على المتغير x، مثل: 2x+3=7 أو x^2-5x+6=0.</p>
+  <div class="field"><label>المعادلة</label><input id="equationInput" dir="ltr" value="2x+3=7" placeholder="مثال: 2x+3=7"></div>
+  <div class="action-row"><button id="solveEquation" class="primary">حل المعادلة</button><button id="equationExample">مثال جديد</button></div>
+  <div class="result" id="equationResult">الحل سيظهر هنا.</div>
+  <div class="notice">يدعم المعادلات الخطية والتربيعية التي يمكن كتابتها بصيغة حسابية عادية. لا يدعم حاليًا المعادلات التكعيبية أو الأنظمة متعددة المتغيرات.</div>
+ </div>
+ <div class="card"><h2>أمثلة للتجربة</h2><div class="statlist">
+  <button class="exampleEq" data-eq="2x+3=7">2x + 3 = 7</button>
+  <button class="exampleEq" data-eq="x^2-5x+6=0">x² − 5x + 6 = 0</button>
+  <button class="exampleEq" data-eq="3x-12=0">3x − 12 = 0</button>
+  <button class="exampleEq" data-eq="x^2-9=0">x² − 9 = 0</button>
+ </div></div>
+</section>
+
 <section id="units" class="grid hidden">
-<div class="card"><h2>محوّل الوحدات</h2><div class="field"><label>القيمة</label><input id="unitVal" type="number" value="1"></div><div class="row"><div class="field"><label>نوع التحويل</label><select id="unitType"><option value="length">الطول</option><option value="weight">الوزن</option><option value="speed">السرعة</option><option value="temp">درجة الحرارة</option></select></div><div class="field"><label>من</label><select id="unitFrom"></select></div><div class="field"><label>إلى</label><select id="unitTo"></select></div></div><div class="result" id="unitResult">—</div><button class="primary" id="unitBtn">تحويل الوحدات</button></div>
-<div class="card"><h2>عن البرنامج</h2><p class="muted" style="line-height:2">Smart Calculator — مشروع واحد يعمل على الويب ويمكن تشغيله كتطبيق سطح مكتب على Windows. الواجهة عربية وتدعم الوضعين الليلي والنهاري.</p></div>
+ <div class="card"><h2>محوّل الوحدات</h2>
+  <div class="field"><label>القيمة</label><input id="unitVal" type="number" value="1"></div>
+  <div class="row"><div class="field"><label>نوع التحويل</label><select id="unitType"><option value="length">الطول</option><option value="area">المساحة</option><option value="weight">الوزن والكتلة</option><option value="volume">الحجم</option><option value="speed">السرعة</option><option value="time">الوقت</option><option value="temp">درجة الحرارة</option></select></div><div class="field"><label>من</label><select id="unitFrom"></select></div><div class="field"><label>إلى</label><select id="unitTo"></select></div></div>
+  <div class="result" id="unitResult">—</div><button class="primary" id="unitBtn">تحويل الوحدات</button>
+ </div>
+ <div class="card"><h2>أنواع التحويل</h2><div class="statlist"><div class="stat"><span>📏 الطول</span><b>متر، كيلومتر، ميل، قدم</b></div><div class="stat"><span>⬛ المساحة</span><b>م²، هكتار، فدان</b></div><div class="stat"><span>⚖️ الوزن</span><b>جرام، كجم، رطل</b></div><div class="stat"><span>🧪 الحجم</span><b>لتر، مل، جالون</b></div><div class="stat"><span>⏱️ الوقت</span><b>ثانية، دقيقة، ساعة، يوم</b></div><div class="stat"><span>🌡️ الحرارة</span><b>سيلسيوس، فهرنهايت، كلفن</b></div></div></div>
 </section>
-</main><footer>Smart Calculator • الإصدار 1.4</footer>
+
+<section id="currency" class="grid hidden">
+ <div class="card"><h2>محوّل العملات</h2><div class="field"><label>المبلغ</label><input id="amount" type="number" value="200" min="0"></div><div class="row"><div class="field"><label>من</label><select id="from"></select></div><div class="field"><label>إلى</label><select id="to"></select></div></div>
+  <div class="result" id="converted">جارٍ تحميل الأسعار...</div><div class="muted" id="fxTime">—</div><div class="action-row"><button class="primary" id="convertBtn">تحويل</button><button id="swapBtn">⇄ تبديل العملات</button><button id="fxRefresh">تحديث الأسعار</button></div>
+  <div class="notice">الأسعار تقريبية من مصدر عام وقد تختلف عن أسعار البنوك والصرافة والرسوم الفعلية.</div>
+ </div><div class="card"><h2>أسعار سريعة</h2><div id="quickRates" class="statlist"><div class="muted">تحميل...</div></div></div>
+</section>
+
+<section id="markets" class="grid hidden">
+ <div class="card"><h2>العملات الرقمية</h2><div id="cryptoList" class="statlist"><div class="muted">جارٍ تحميل الأسعار...</div></div><div class="action-row"><button class="primary" id="cryptoRefresh">تحديث الآن</button><span class="muted" id="cryptoTime"></span></div><div class="notice">الأسعار للمتابعة والمعلومات فقط، وليست توصية بالشراء أو البيع.</div></div>
+ <div class="card"><h2>معلومات السوق</h2><p class="muted">بيانات العملات الرقمية تتطلب اتصال الإنترنت، وقد يفرض مزود البيانات حدًا مؤقتًا للطلبات. الحاسبة العلمية وباقي الأدوات تعمل دون إنترنت.</p><div class="notice">لا نعرض أسعار الذهب والفضة من دون مصدر موثوق ومحدّث.</div></div>
+</section>
+
+<section id="settings" class="grid hidden">
+ <div class="card"><h2>تخصيص شكل التطبيق</h2><div class="field"><label>لون الواجهة</label><div class="theme-swatches">
+  <button class="swatch" data-accent="#55d6be" style="background:#55d6be" aria-label="أخضر" aria-pressed="true"></button>
+  <button class="swatch" data-accent="#4da3ff" style="background:#4da3ff" aria-label="أزرق" aria-pressed="false"></button>
+  <button class="swatch" data-accent="#b18aff" style="background:#b18aff" aria-label="بنفسجي" aria-pressed="false"></button>
+  <button class="swatch" data-accent="#ffad75" style="background:#ffad75" aria-label="برتقالي" aria-pressed="false"></button>
+  <button class="swatch" data-accent="#f07da8" style="background:#f07da8" aria-label="وردي" aria-pressed="false"></button>
+ </div></div>
+  <div class="field"><label>حجم الأزرار</label><select id="buttonSize"><option value="11px">صغير</option><option value="13px" selected>متوسط</option><option value="17px">كبير</option></select></div>
+  <div class="field"><label>المظهر</label><select id="themeSelect2"><option value="dark">داكن</option><option value="light">فاتح</option></select></div>
+  <div class="action-row"><button id="resetPrefs">استعادة الإعدادات الافتراضية</button></div>
+ </div>
+ <div class="card"><h2>الذاكرة وسجل العمليات</h2><p class="muted">تُحفظ الذاكرة وسجل العمليات وتفضيلات الألوان على هذا الجهاز تلقائيًا باستخدام التخزين المحلي.</p><div class="statlist"><div class="stat"><span>قيمة الذاكرة الحالية</span><b id="memorySettings">0</b></div><div class="stat"><span>عمليات محفوظة</span><b id="historyCount">0</b></div></div><div class="notice">يمكن استخدام الكيبورد: الأرقام والعمليات، Enter للحساب، Backspace للحذف، وEsc للمسح.</div></div>
+</section>
+</main>
+<footer>Smart Calculator • أدوات رياضية وعملية في مكان واحد</footer>
+
 <script>
 const $=id=>document.getElementById(id);
-let lastAnswer=0, fxRates={}, fxBase='USD', memory=0, angleMode='DEG';
-
-function addHistory(s){const d=document.createElement('div');d.className='stat';d.textContent=s;const h=$('history');if(h.children.length===1&&h.firstElementChild.classList.contains('muted'))h.innerHTML='';h.prepend(d);if(h.children.length>12)h.lastChild.remove()}
-function factorial(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('الفاكتوريال يقبل أعدادًا صحيحة من 0 إلى 170');let r=1;for(let i=2;i<=n;i++)r*=i;return r}
-function trig(name,x){let a=angleMode==='DEG'?x*Math.PI/180:x;return Math[name](a)}
-function inverseTrig(name,x){let v=Math[name](x);return angleMode==='DEG'?v*180/Math.PI:v}
-function calculateExpression(raw){
- let expr=raw.replace(/π/g,'pi').replace(/\bpi\b/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/\bAns\b/g,'('+lastAnswer+')');
- const funcs={
-  sin:x=>trig('sin',x),cos:x=>trig('cos',x),tan:x=>trig('tan',x),
-  asin:x=>inverseTrig('asin',x),acos:x=>inverseTrig('acos',x),atan:x=>inverseTrig('atan',x),
-  sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,log:Math.log10,ln:Math.log,fact:factorial
- };
- for(const [name,fn] of Object.entries(funcs)){const re=new RegExp('\\b'+name+'\\(','g');expr=expr.replace(re,'__F_'+name+'(')}
- expr=expr.replace(/\^/g,'**');
- if(!/^[0-9+\-*/().,%\sA-Za-z_]*$/.test(expr))throw Error('صيغة غير صحيحة');
- const names=Object.keys(funcs).map(n=>'__F_'+n);
- const scope=Object.fromEntries(Object.entries(funcs).map(([k,v])=>['__F_'+k,v]));
- const result=Function(...names,'Math','return ('+expr+')')(...names.map(n=>scope[n]),Math);
- if(!Number.isFinite(result))throw Error('النتيجة غير معرفة');
- return result;
-}
-function updateScreen(value){$('screen').value=value;$('screen').scrollLeft=$('screen').scrollWidth}
-$('keys').addEventListener('click',e=>{
- const b=e.target.closest('button[data-v]');if(!b)return;
- let v=b.dataset.v,current=$('screen').value;
- if(v==='clear'){updateScreen('0');return}
- if(v==='back'){updateScreen(current.length>1?current.slice(0,-1):'0');return}
- if(v==='='){
-  try{
-   const result=calculateExpression(current);
-   lastAnswer=result;
-   const shown=String(Number(result.toPrecision(12)));
-   addHistory(current+' = '+shown);
-   updateScreen(shown);
-  }catch(err){updateScreen('خطأ في العملية')}
-  return;
+const STORAGE_KEY="smart-calculator-v3";
+const DEFAULTS={theme:"dark",accent:"#55d6be",buttonSize:"13px",angle:"DEG",memory:0,ans:0,history:[]};
+let prefs=loadPrefs(),lastAnswer=Number(prefs.ans)||0,memory=Number(prefs.memory)||0,angleMode=prefs.angle||"DEG",fxRates={};
+function loadPrefs(){try{return {...DEFAULTS,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")};}catch{return {...DEFAULTS};}}
+function savePrefs(){prefs={...prefs,theme:document.body.classList.contains("light")?"light":"dark",angle:angleMode,memory,lastAnswer:undefined,ans:lastAnswer,history:prefs.history||[]};localStorage.setItem(STORAGE_KEY,JSON.stringify(prefs));}
+function formatNum(n){if(!Number.isFinite(n))throw Error("النتيجة غير معرفة");return String(Number(n.toPrecision(12)));}
+function factorial(n){if(!Number.isInteger(n)||n<0||n>170)throw Error("الفاكتوريال يقبل أعدادًا صحيحة من صفر إلى 170");let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function trig(name,x){return Math[name](angleMode==="DEG"?x*Math.PI/180:x);}
+function invTrig(name,x){let v=Math[name](x);return angleMode==="DEG"?v*180/Math.PI:v;}
+function tokenize(input,xValue){
+ let s=input.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\s+/g,"");
+ const tokens=[];let i=0;
+ while(i<s.length){
+  const rest=s.slice(i),num=rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i);
+  const word=rest.match(/^[a-zA-Z]+/);
+  if(num){tokens.push({type:"num",value:Number(num[0])});i+=num[0].length;continue;}
+  if(word){const id=word[0].toLowerCase();if(id==="x"){tokens.push({type:"num",value:xValue===undefined?NaN:xValue});}else if(id==="pi"){tokens.push({type:"num",value:Math.PI});}else if(id==="e"){tokens.push({type:"num",value:Math.E});}else if(id==="ans"){tokens.push({type:"num",value:lastAnswer});}else if(["sin","cos","tan","asin","acos","atan","sqrt","cbrt","abs","log","ln","fact"].includes(id)){tokens.push({type:"fn",value:id});}else throw Error("دالة غير مدعومة: "+id);i+=word[0].length;continue;}
+  const ch=s[i];if("+-*/^()%!".includes(ch)){tokens.push({type:ch==="("? "lpar":ch===")"?"rpar":ch==="!"?"bang":ch==="%"?"percent":"op",value:ch});i++;continue;}
+  throw Error("رمز غير مدعوم: "+ch);
  }
- if(v==='^2'||v==='^3'){updateScreen(current==='0'?'0'+v:current+v);return}
- if(current==='0'&&!['.','+','-','*','/','^',')','%'].includes(v))updateScreen(v);
- else updateScreen(current+v);
+ tokens.push({type:"end"});return tokens;
+}
+function evaluateExpression(input,xValue){
+ const t=tokenize(input,xValue);let p=0;
+ const peek=()=>t[p],take=()=>t[p++];
+ const primary=()=>{
+  let z=take(),v;
+  if(z.type==="num"){v=z.value;if(!Number.isFinite(v))throw Error("المتغير x يحتاج قيمة");}
+  else if(z.type==="op"&&(z.value==="+"||z.value==="-")){v=primary();if(z.value==="-")v=-v;}
+  else if(z.type==="lpar"){v=expr();if(take().type!=="rpar")throw Error("قوس إغلاق مفقود");}
+  else if(z.type==="fn"){if(take().type!=="lpar")throw Error("أدخل قوسًا بعد اسم الدالة");let a=expr();if(take().type!=="rpar")throw Error("قوس إغلاق مفقود");const f={sin:q=>trig("sin",q),cos:q=>trig("cos",q),tan:q=>trig("tan",q),asin:q=>invTrig("asin",q),acos:q=>invTrig("acos",q),atan:q=>invTrig("atan",q),sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,log:Math.log10,ln:Math.log,fact:factorial};v=f[z.value](a);}
+  else throw Error("صيغة غير مكتملة");
+  while(peek().type==="bang"||peek().type==="percent"){const op=take().type;if(op==="bang")v=factorial(v);else v=v/100;}
+  return v;
+ };
+ const power=()=>{let a=primary();if(peek().type==="op"&&peek().value==="^"){take();a=Math.pow(a,unary());}return a;};
+ const unary=()=>{if(peek().type==="op"&&(peek().value==="+"||peek().value==="-")){let op=take().value;let v=unary();return op==="-"?-v:v;}return power();};
+ const term=()=>{let v=unary();while(peek().type==="op"&&(peek().value==="*"||peek().value==="/")){let op=take().value,b=unary();v=op==="*"?v*b:v/b;}return v;};
+ const expr=()=>{let v=term();while(peek().type==="op"&&(peek().value==="+"||peek().value==="-")){let op=take().value,b=term();v=op==="+"?v+b:v-b;}return v;};
+ const result=expr();if(peek().type!=="end")throw Error("تحقق من صيغة العملية");if(!Number.isFinite(result))throw Error("النتيجة غير معرفة");return result;
+}
+function updateScreen(v){$("screen").value=v;$("screen").scrollLeft=$("screen").scrollWidth;$("fractionView").textContent="";}
+function addHistory(expr,result){const item={expr,result:String(result),time:new Date().toISOString()};prefs.history=[item,...(prefs.history||[])].slice(0,60);savePrefs();renderHistory();}
+function renderHistory(){const h=$("history");const list=prefs.history||[];if(!list.length){h.innerHTML='<div class="muted">لا توجد عمليات محفوظة حتى الآن.</div>';}else{h.innerHTML="";list.forEach((it,i)=>{const b=document.createElement("button");b.className="stat";b.style.textAlign="right";b.innerHTML='<span class="stat-main"><b dir="ltr">'+escapeHtml(it.expr)+'</b><small dir="ltr">= '+escapeHtml(it.result)+'</small></span><span class="tag">استعادة</span>';b.onclick=()=>{updateScreen(it.expr);};h.append(b);});}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function calculate(){const expr=$("screen").value;try{const v=evaluateExpression(expr);lastAnswer=v;const shown=formatNum(v);updateScreen(shown);addHistory(expr,shown);savePrefs();$("fractionView").textContent="";}catch(e){updateScreen("خطأ");$("fractionView").textContent=e.message;}}
+function append(v){let cur=$("screen").value;if(v==="clear"){updateScreen("0");return;}if(v==="back"){updateScreen(cur.length>1?cur.slice(0,-1):"0");return;}if(v==="="){calculate();return;}if(v==="^2"||v==="^3"){updateScreen((cur==="0"?"0":cur)+v);return;}updateScreen(cur==="0"&&![".","+","-","*","/","^",")","%","!"].includes(v)?v:cur+v);}
+$("keys").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)append(b.dataset.v);});
+window.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ const tag=document.activeElement?.tagName;if(tag==="INPUT"&&document.activeElement.id!=="screen")return;
+ if(/^[0-9.]$/.test(e.key)){append(e.key);e.preventDefault();}
+ else if(["+","-","*","/","^","(",")","%"].includes(e.key)){append(e.key);e.preventDefault();}
+ else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault();}
+ else if(e.key==="Backspace"){append("back");e.preventDefault();}
+ else if(e.key==="Escape"){append("clear");e.preventDefault();}
 });
-$('angleBtn').onclick=()=>{angleMode=angleMode==='DEG'?'RAD':'DEG';$('angleBtn').textContent=angleMode};
-$('memoryClear').onclick=()=>memory=0;
-$('memoryRecall').onclick=()=>{$('screen').value=String(memory)};
-$('memoryAdd').onclick=()=>{try{memory+=calculateExpression($('screen').value)}catch{}};
-$('memorySubtract').onclick=()=>{try{memory-=calculateExpression($('screen').value)}catch{}};
-$('historyClear').onclick=()=>$('history').innerHTML='<div class="muted">ستظهر العمليات السابقة هنا.</div>';
-const currencies={USD:'الدولار الأمريكي',EGP:'الجنيه المصري',EUR:'اليورو',GBP:'الجنيه الإسترليني',SAR:'الريال السعودي',AED:'الدرهم الإماراتي',KWD:'الدينار الكويتي',QAR:'الريال القطري',JPY:'الين الياباني',CNY:'اليوان الصيني',TRY:'الليرة التركية',CAD:'الدولار الكندي',AUD:'الدولار الأسترالي',CHF:'الفرنك السويسري',INR:'الروبية الهندية',MAD:'الدرهم المغربي',LYD:'الدينار الليبي',JOD:'الدينار الأردني',IQD:'الدينار العراقي',BHD:'الدينار البحريني',OMR:'الريال العماني',RUB:'الروبل الروسي',BRL:'الريال البرازيلي',ZAR:'الراند الجنوب أفريقي'};
-const savedTheme=localStorage.getItem('smartcalc-theme')||'dark';
-function applyTheme(theme){document.body.classList.toggle('light',theme==='light');$('themeSelect').value=theme;localStorage.setItem('smartcalc-theme',theme)}
-$('themeSelect').onchange=()=>applyTheme($('themeSelect').value);
-applyTheme(savedTheme);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['calc','currency','markets','units'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
-function fillCurrency(){for(const id of ['from','to']){const sel=$(id);sel.innerHTML='';Object.entries(currencies).forEach(([code,name])=>{let o=document.createElement('option');o.value=code;o.textContent=code+' — '+name;sel.append(o)})}}fillCurrency();$('from').value='USD';$('to').value='EGP';
-async function loadFx(){ $('fxTime').textContent='جارٍ تحديث الأسعار...';try{const r=await fetch('https://open.er-api.com/v6/latest/USD');if(!r.ok)throw Error();const j=await r.json();if(j.result!=='success')throw Error();fxRates=j.rates;$('fxTime').textContent='آخر تحديث: '+new Date(j.time_last_update_utc).toLocaleString('ar-EG');renderFx()}catch{$('fxTime').textContent='تعذر الاتصال بمصدر أسعار العملات. تحقق من الإنترنت.'}}
-function renderFx(){const a=Number($('amount').value)||0,f=$('from').value,t=$('to').value;if(!fxRates[f]||!fxRates[t]){$('converted').textContent='السعر غير متاح';return}const val=a/fxRates[f]*fxRates[t];$('converted').textContent=val.toLocaleString('en-US',{maximumFractionDigits:4})+' '+t;const q=['EGP','EUR','GBP','SAR','AED','KWD'];$('quickRates').innerHTML='';q.forEach(c=>{if(fxRates[c]){let d=document.createElement('div');d.className='stat';d.innerHTML='<span>1 USD → '+c+'</span><b class="price">'+fxRates[c].toLocaleString('en-US',{maximumFractionDigits:4})+'</b>';$('quickRates').append(d)}})}
-$('convertBtn').onclick=renderFx;$('amount').oninput=renderFx;$('from').onchange=renderFx;$('to').onchange=renderFx;$('fxRefresh').onclick=loadFx;$('swapBtn').onclick=()=>{let x=$('from').value;$('from').value=$('to').value;$('to').value=x;renderFx()};
-async function loadCrypto(){ $('cryptoList').innerHTML='<div class="muted">جارٍ تحميل الأسعار...</div>';try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,egp&include_24hr_change=true');if(!r.ok)throw Error();const j=await r.json();const names={bitcoin:'Bitcoin (BTC)',ethereum:'Ethereum (ETH)',solana:'Solana (SOL)'};$('cryptoList').innerHTML='';Object.keys(names).forEach(k=>{if(!j[k])return;let p=j[k],d=document.createElement('div');d.className='stat';let change=p.usd_24h_change||0;d.innerHTML='<div><b>'+names[k]+'</b><div class="muted">USD '+p.usd.toLocaleString('en-US')+' • EGP '+(p.egp?p.egp.toLocaleString('en-US'):'—')+'</div></div><b class="'+(change>=0?'positive':'negative')+'">'+change.toFixed(2)+'%</b>';$('cryptoList').append(d)});$('cryptoTime').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG')}catch{$('cryptoList').innerHTML='<div class="muted">تعذر تحميل بيانات العملات الرقمية. قد يفرض المصدر حدًا مؤقتًا للطلبات.</div>'}}
-$('cryptoRefresh').onclick=loadCrypto;
-const unitSets={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048},weight:{kg:1,g:.001,mg:.000001,lb:.45359237},speed:{'m/s':1,'km/h':1/3.6,mph:.44704},temp:{C:'C',F:'F',K:'K'}};
-const labels={m:'متر',km:'كيلومتر',cm:'سنتيمتر',mm:'مليمتر',mi:'ميل',ft:'قدم',kg:'كيلوجرام',g:'جرام',mg:'ملليجرام',lb:'رطل','m/s':'متر/ثانية','km/h':'كم/ساعة',mph:'ميل/ساعة',C:'سيلسيوس',F:'فهرنهايت',K:'كلفن'};
-function fillUnits(){let type=$('unitType').value,keys=Object.keys(unitSets[type]);for(let id of ['unitFrom','unitTo']){$(id).innerHTML='';keys.forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=labels[k];$(id).append(o)})}if(keys.length>1)$('unitTo').selectedIndex=1;convertUnit()}
-function convertUnit(){let v=Number($('unitVal').value),a=$('unitFrom').value,b=$('unitTo').value,type=$('unitType').value;if(!Number.isFinite(v))return;if(type==='temp'){let c=a==='C'?v:a==='F'?(v-32)*5/9:v-273.15;let out=b==='C'?c:b==='F'?c*9/5+32:c+273.15;$('unitResult').textContent=out.toLocaleString('en-US',{maximumFractionDigits:6})+' '+labels[b]}else{$('unitResult').textContent=(v*unitSets[type][a]/unitSets[type][b]).toLocaleString('en-US',{maximumFractionDigits:8})+' '+labels[b]}}
-$('unitType').onchange=fillUnits;$('unitBtn').onclick=convertUnit;$('unitVal').oninput=convertUnit;$('unitFrom').onchange=convertUnit;$('unitTo').onchange=convertUnit;fillUnits();
+$("angleBtn").onclick=()=>{angleMode=angleMode==="DEG"?"RAD":"DEG";$("angleBtn").textContent=angleMode;savePrefs();};
+function setMemoryLabel(){$("memoryLabel").textContent="الذاكرة: "+formatNum(memory);$("memorySettings").textContent=formatNum(memory);}
+$("memoryClear").onclick=()=>{memory=0;savePrefs();setMemoryLabel();};
+$("memoryRecall").onclick=()=>updateScreen(formatNum(memory));
+$("memoryAdd").onclick=()=>{try{memory+=evaluateExpression($("screen").value);savePrefs();setMemoryLabel();}catch(e){$("fractionView").textContent=e.message;}};
+$("memorySubtract").onclick=()=>{try{memory-=evaluateExpression($("screen").value);savePrefs();setMemoryLabel();}catch(e){$("fractionView").textContent=e.message;}};
+$("historyClear").onclick=()=>{prefs.history=[];savePrefs();renderHistory();renderSettings();};
+$("copyResult").onclick=async()=>{try{await navigator.clipboard.writeText($("screen").value);$("copyResult").textContent="تم النسخ ✓";setTimeout(()=>$("copyResult").textContent="📋 نسخ النتيجة",1300);}catch{$("fractionView").textContent="تعذر النسخ؛ حدد النتيجة وانسخها يدويًا.";}};
+function decimalFraction(value,maxDen=100000){if(!Number.isFinite(value))return "—";if(value===0)return "0";let sign=value<0?-1:1,x=Math.abs(value),h1=1,h2=0,k1=0,k2=1,b=x;for(let i=0;i<32;i++){const a=Math.floor(b),h=a*h1+h2,k=a*k1+k2;if(k>maxDen)break;h2=h1;h1=h;k2=k1;k1=k;if(Math.abs(x-h/k)<1e-10)return (sign*h)+"/"+k;b=1/(b-a);if(!Number.isFinite(b))break;}return "تقريبًا "+formatNum(value);}
+$("fractionBtn").onclick=()=>{try{const val=evaluateExpression($("screen").value);$("fractionView").textContent=decimalFraction(val);}catch(e){$("fractionView").textContent=e.message;}};
+function applyTheme(theme){document.body.classList.toggle("light",theme==="light");$("themeSelect").value=theme;savePrefs();}
+$("themeSelect").onchange=()=>applyTheme($("themeSelect").value);
+function applyAccent(color){document.documentElement.style.setProperty("--accent",color);prefs.accent=color;document.querySelectorAll("[data-accent]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.accent===color)));savePrefs();}
+document.querySelectorAll("[data-accent]").forEach(b=>b.onclick=()=>applyAccent(b.dataset.accent));
+$("buttonSize").onchange=()=>{document.documentElement.style.setProperty("--btn-pad",$("buttonSize").value);prefs.buttonSize=$("buttonSize").value;savePrefs();};
+$("resetPrefs").onclick=()=>{prefs={...prefs,theme:"dark",accent:DEFAULTS.accent,buttonSize:DEFAULTS.buttonSize};memory=0;angleMode="DEG";applyTheme("dark");applyAccent(DEFAULTS.accent);$("buttonSize").value=DEFAULTS.buttonSize;document.documentElement.style.setProperty("--btn-pad",DEFAULTS.buttonSize);$("angleBtn").textContent=angleMode;setMemoryLabel();savePrefs();};
+function renderSettings(){$("historyCount").textContent=(prefs.history||[]).length;$("memorySettings").textContent=formatNum(memory);}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["calc","percent","equations","units","currency","markets","settings"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="settings")renderSettings();});
+function num(id){return Number($(id).value);}
+function calcPercent(){const x=num("pctX"),y=num("pctY"),p=num("partX"),q=num("partY"),old=num("changeOld"),nw=num("changeNew");$("pctOf").textContent=formatNum(x*y/100);$("pctPart").textContent=q===0?"القسمة على صفر غير ممكنة":formatNum(p/q*100)+"%";$("pctChange").textContent=old===0?"القيمة الأصلية يجب ألا تساوي صفرًا":(nw>=old?"زيادة ":"نقصان ")+formatNum(Math.abs((nw-old)/old*100))+"%";}
+["pctX","pctY","partX","partY","changeOld","changeNew"].forEach(id=>$(id).addEventListener("input",()=>{try{calcPercent();}catch{}}));calcPercent();
+
+function solveEquation(){try{const raw=$("equationInput").value.replace(/\s+/g,"");const parts=raw.split("=");if(parts.length!==2||!parts[0]||!parts[1])throw Error("اكتب طرفين للمعادلة وبينهما علامة =");const f=x=>evaluateExpression(parts[0],x)-evaluateExpression(parts[1],x);const c=f(0),f1=f(1),fm=f(-1),a=(f1+fm-2*c)/2,b=(f1-fm)/2;const check=f(2),pred=4*a+2*b+c;if(Math.abs(check-pred)>1e-7*Math.max(1,Math.abs(check),Math.abs(pred)))throw Error("هذا النوع من المعادلات غير مدعوم. جرّب معادلة خطية أو تربيعية.");const eps=1e-10;if(Math.abs(a)<eps){if(Math.abs(b)<eps)throw Error(Math.abs(c)<eps?"المعادلة لها عدد لا نهائي من الحلول":"لا يوجد حل");const x=-c/b;$("equationResult").textContent="الحل: x = "+formatNum(x);return;}const d=b*b-4*a*c;if(d< -eps)throw Error("لا توجد حلول حقيقية لهذه المعادلة");if(Math.abs(d)<=eps){$("equationResult").textContent="حل واحد: x = "+formatNum(-b/(2*a));return;}const x1=(-b+Math.sqrt(d))/(2*a),x2=(-b-Math.sqrt(d))/(2*a);$("equationResult").textContent="الحلان: x₁ = "+formatNum(x1)+" ، x₂ = "+formatNum(x2);}catch(e){$("equationResult").textContent=e.message;}}
+$("solveEquation").onclick=solveEquation;$("equationExample").onclick=()=>{$("equationInput").value="x^2-5x+6=0";solveEquation();};document.querySelectorAll(".exampleEq").forEach(b=>b.onclick=()=>{$("equationInput").value=b.dataset.eq;solveEquation();});
+
+const unitSets={
+ length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},area:{'m²':1,'km²':1e6,'cm²':.0001,hectare:10000,feddan:4200.833},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,ton:1000},volume:{L:1,mL:.001,m3:1000,gal:3.785411784},speed:{'m/s':1,'km/h':1/3.6,mph:.44704},time:{s:1,min:60,h:3600,day:86400},temp:{C:"C",F:"F",K:"K"}};
+const labels={m:"متر",km:"كيلومتر",cm:"سنتيمتر",mm:"ملليمتر",mi:"ميل",ft:"قدم",in:"بوصة",'m²':"متر مربع",'km²':"كيلومتر مربع",'cm²':"سنتيمتر مربع",hectare:"هكتار",feddan:"فدان",kg:"كيلوجرام",g:"جرام",mg:"ملليجرام",lb:"رطل",ton:"طن",L:"لتر",mL:"ملليلتر",m3:"متر مكعب",gal:"جالون أمريكي",'m/s':"متر/ثانية",'km/h':"كم/ساعة",mph:"ميل/ساعة",s:"ثانية",min:"دقيقة",h:"ساعة",day:"يوم",C:"سيلسيوس",F:"فهرنهايت",K:"كلفن"};
+function fillUnits(){const type=$("unitType").value,keys=Object.keys(unitSets[type]);for(const id of ["unitFrom","unitTo"]){$(id).innerHTML="";keys.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=labels[k];$(id).append(o);});}if(keys.length>1)$("unitTo").selectedIndex=1;convertUnit();}
+function convertUnit(){const v=num("unitVal"),a=$("unitFrom").value,b=$("unitTo").value,type=$("unitType").value;if(!Number.isFinite(v))return;if(type==="temp"){const c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;const out=b==="C"?c:b==="F"?c*9/5+32:c+273.15;$("unitResult").textContent=formatNum(out)+" "+labels[b];}else $("unitResult").textContent=formatNum(v*unitSets[type][a]/unitSets[type][b])+" "+labels[b];}
+$("unitType").onchange=fillUnits;$("unitBtn").onclick=convertUnit;$("unitVal").oninput=convertUnit;$("unitFrom").onchange=convertUnit;$("unitTo").onchange=convertUnit;fillUnits();
+
+const currencies={USD:"الدولار الأمريكي",EGP:"الجنيه المصري",EUR:"اليورو",GBP:"الجنيه الإسترليني",SAR:"الريال السعودي",AED:"الدرهم الإماراتي",KWD:"الدينار الكويتي",QAR:"الريال القطري",JPY:"الين الياباني",CNY:"اليوان الصيني",TRY:"الليرة التركية",CAD:"الدولار الكندي",AUD:"الدولار الأسترالي",CHF:"الفرنك السويسري",INR:"الروبية الهندية",MAD:"الدرهم المغربي",LYD:"الدينار الليبي",JOD:"الدينار الأردني",IQD:"الدينار العراقي",BHD:"الدينار البحريني",OMR:"الريال العماني",RUB:"الروبل الروسي",BRL:"الريال البرازيلي",ZAR:"الراند الجنوب أفريقي"};
+for(const id of ["from","to"]){Object.entries(currencies).forEach(([code,name])=>{const o=document.createElement("option");o.value=code;o.textContent=code+" — "+name;$(id).append(o);});}$("from").value="USD";$("to").value="EGP";
+async function loadFx(){ $("fxTime").textContent="جارٍ تحديث الأسعار...";try{const r=await fetch("https://open.er-api.com/v6/latest/USD");if(!r.ok)throw Error();const j=await r.json();if(j.result!=="success")throw Error();fxRates=j.rates;$("fxTime").textContent="آخر تحديث: "+new Date(j.time_last_update_utc).toLocaleString("ar-EG");renderFx();}catch{$("fxTime").textContent="تعذر الاتصال بمصدر أسعار العملات. تحقق من الإنترنت.";}}
+function renderFx(){const amount=num("amount"),from=$("from").value,to=$("to").value;if(!fxRates[from]||!fxRates[to]){$("converted").textContent="السعر غير متاح";return;}const v=amount/fxRates[from]*fxRates[to];$("converted").textContent=v.toLocaleString("en-US",{maximumFractionDigits:4})+" "+to;const quick=["EGP","EUR","GBP","SAR","AED","KWD"];$("quickRates").innerHTML="";quick.forEach(code=>{if(fxRates[code]){const d=document.createElement("div");d.className="stat";d.innerHTML="<span>1 USD → "+code+"</span><b class='price'>"+fxRates[code].toLocaleString("en-US",{maximumFractionDigits:4})+"</b>";$("quickRates").append(d);}});}
+$("convertBtn").onclick=renderFx;$("amount").oninput=renderFx;$("from").onchange=renderFx;$("to").onchange=renderFx;$("fxRefresh").onclick=loadFx;$("swapBtn").onclick=()=>{const x=$("from").value;$("from").value=$("to").value;$("to").value=x;renderFx();};
+async function loadCrypto(){$("cryptoList").innerHTML='<div class="muted">جارٍ تحميل الأسعار...</div>';try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,egp&include_24hr_change=true");if(!r.ok)throw Error();const j=await r.json(),names={bitcoin:"Bitcoin (BTC)",ethereum:"Ethereum (ETH)",solana:"Solana (SOL)"};$("cryptoList").innerHTML="";Object.keys(names).forEach(k=>{if(!j[k])return;const p=j[k],change=p.usd_24h_change||0,d=document.createElement("div");d.className="stat";d.innerHTML="<div><b>"+names[k]+"</b><small>USD "+p.usd.toLocaleString("en-US")+" • EGP "+(p.egp?p.egp.toLocaleString("en-US"):"—")+"</small></div><b class='"+(change>=0?"positive":"negative")+"'>"+change.toFixed(2)+"%</b>";$("cryptoList").append(d);});$("cryptoTime").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG");}catch{$("cryptoList").innerHTML='<div class="muted">تعذر تحميل البيانات. قد يفرض المصدر حدًا مؤقتًا للطلبات.</div>';}}
+$("cryptoRefresh").onclick=loadCrypto;
+
+$("themeSelect").value=prefs.theme||"dark";applyTheme(prefs.theme||"dark");applyAccent(prefs.accent||DEFAULTS.accent);$("buttonSize").value=prefs.buttonSize||DEFAULTS.buttonSize;document.documentElement.style.setProperty("--btn-pad",prefs.buttonSize||DEFAULTS.buttonSize);angleMode=prefs.angle||"DEG";$("angleBtn").textContent=angleMode;memory=Number(prefs.memory)||0;lastAnswer=Number(prefs.ans)||0;setMemoryLabel();renderHistory();renderSettings();$("memorySettings").textContent=formatNum(memory);
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").classList.remove("hidden");});$("installBtn").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").classList.add("hidden");};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").then(r=>r.update()).catch(e=>console.warn("SW",e)));
 loadFx();loadCrypto();setInterval(loadFx,15*60*1000);setInterval(loadCrypto,60*1000);
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('service-worker.js').catch(()=>{});
-</script></body></html>
+</script>
+</body></html>
