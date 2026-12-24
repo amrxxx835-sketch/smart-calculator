@@ -163,7 +163,16 @@ function tokenize(input,xValue){
   const ch=s[i];if("+-*/^()%!".includes(ch)){tokens.push({type:ch==="("? "lpar":ch===")"?"rpar":ch==="!"?"bang":ch==="%"?"percent":"op",value:ch});i++;continue;}
   throw Error("رمز غير مدعوم: "+ch);
  }
- tokens.push({type:"end"});return tokens;
+ // Allow common algebra notation such as 2x, 3(x+1), and 2pi.
+ const expanded=[];
+ for(const token of tokens){
+  const prev=expanded[expanded.length-1];
+  const endsValue=prev&&(prev.type==="num"||prev.type==="rpar"||prev.type==="bang"||prev.type==="percent");
+  const startsValue=token.type==="num"||token.type==="lpar"||token.type==="fn";
+  if(endsValue&&startsValue)expanded.push({type:"op",value:"*"});
+  expanded.push(token);
+ }
+ expanded.push({type:"end"});return expanded;
 }
 function evaluateExpression(input,xValue){
  const t=tokenize(input,xValue);let p=0;
@@ -193,7 +202,7 @@ function append(v){let cur=$("screen").value;if(v==="clear"){updateScreen("0");r
 $("keys").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)append(b.dataset.v);});
 window.addEventListener("keydown",e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
- const tag=document.activeElement?.tagName;if(tag==="INPUT"&&document.activeElement.id!=="screen")return;
+ const tag=document.activeElement?.tagName;if(["INPUT","SELECT","TEXTAREA"].includes(tag)&&document.activeElement.id!=="screen")return;
  if(/^[0-9.]$/.test(e.key)){append(e.key);e.preventDefault();}
  else if(["+","-","*","/","^","(",")","%"].includes(e.key)){append(e.key);e.preventDefault();}
  else if(e.key==="Enter"||e.key==="="){calculate();e.preventDefault();}
